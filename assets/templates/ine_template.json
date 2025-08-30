@@ -1,0 +1,306 @@
+{
+  "document_type": "INE",
+  "version": "2.0",
+  "description": "Template para procesamiento de Credencial para Votar (INE) mexicana",
+  "sides": {
+    "front": {
+      "name": "Frente",
+      "regions": {
+        "photo": {
+          "x": 0.05,
+          "y": 0.15,
+          "width": 0.25,
+          "height": 0.35,
+          "type": "image",
+          "description": "Fotografía del titular"
+        },
+        "name": {
+          "x": 0.35,
+          "y": 0.15,
+          "width": 0.6,
+          "height": 0.08,
+          "type": "text",
+          "field": "full_name",
+          "description": "Nombre completo",
+          "ocr_config": {
+            "whitelist": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZÁÉÍÓÚÜ ",
+            "psm": 7,
+            "confidence_threshold": 70
+          }
+        },
+        "address": {
+          "x": 0.35,
+          "y": 0.25,
+          "width": 0.6,
+          "height": 0.12,
+          "type": "text",
+          "field": "address",
+          "description": "Domicilio",
+          "ocr_config": {
+            "whitelist": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZÁÉÍÓÚÜabcdefghijklmnñopqrstuvwxyzáéíóúü0123456789.,# ",
+            "psm": 6,
+            "confidence_threshold": 65
+          }
+        },
+        "birth_date": {
+          "x": 0.35,
+          "y": 0.40,
+          "width": 0.25,
+          "height": 0.06,
+          "type": "text",
+          "field": "birth_date",
+          "description": "Fecha de nacimiento",
+          "ocr_config": {
+            "whitelist": "0123456789/",
+            "psm": 7,
+            "confidence_threshold": 80
+          },
+          "validation": {
+            "pattern": "^\\d{2}/\\d{2}/\\d{4}$",
+            "format": "DD/MM/YYYY"
+          }
+        },
+        "curp": {
+          "x": 0.35,
+          "y": 0.48,
+          "width": 0.4,
+          "height": 0.06,
+          "type": "text",
+          "field": "curp",
+          "description": "CURP",
+          "ocr_config": {
+            "whitelist": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789",
+            "psm": 7,
+            "confidence_threshold": 85
+          },
+          "validation": {
+            "pattern": "^[A-Z]{4}\\d{6}[HM][A-Z]{5}\\d{2}$",
+            "length": 18
+          }
+        },
+        "voter_id": {
+          "x": 0.05,
+          "y": 0.65,
+          "width": 0.4,
+          "height": 0.08,
+          "type": "text",
+          "field": "voter_id",
+          "description": "Clave de elector",
+          "ocr_config": {
+            "whitelist": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789",
+            "psm": 7,
+            "confidence_threshold": 85
+          },
+          "validation": {
+            "pattern": "^[A-Z0-9]{18}$",
+            "length": 18
+          }
+        },
+        "section": {
+          "x": 0.55,
+          "y": 0.65,
+          "width": 0.15,
+          "height": 0.06,
+          "type": "text",
+          "field": "section",
+          "description": "Sección",
+          "ocr_config": {
+            "whitelist": "0123456789",
+            "psm": 7,
+            "confidence_threshold": 75
+          }
+        },
+        "locality": {
+          "x": 0.75,
+          "y": 0.65,
+          "width": 0.2,
+          "height": 0.06,
+          "type": "text",
+          "field": "locality",
+          "description": "Localidad",
+          "ocr_config": {
+            "whitelist": "0123456789",
+            "psm": 7,
+            "confidence_threshold": 75
+          }
+        },
+        "issue_year": {
+          "x": 0.05,
+          "y": 0.75,
+          "width": 0.15,
+          "height": 0.06,
+          "type": "text",
+          "field": "issue_year",
+          "description": "Año de registro",
+          "ocr_config": {
+            "whitelist": "0123456789",
+            "psm": 7,
+            "confidence_threshold": 80
+          },
+          "validation": {
+            "pattern": "^\\d{4}$",
+            "min_value": 1990,
+            "max_value": 2030
+          }
+        },
+        "validity_year": {
+          "x": 0.25,
+          "y": 0.75,
+          "width": 0.15,
+          "height": 0.06,
+          "type": "text",
+          "field": "validity_year",
+          "description": "Vigencia",
+          "ocr_config": {
+            "whitelist": "0123456789",
+            "psm": 7,
+            "confidence_threshold": 80
+          },
+          "validation": {
+            "pattern": "^\\d{4}$",
+            "min_value": 2020,
+            "max_value": 2040
+          }
+        }
+      }
+    },
+    "back": {
+      "name": "Reverso",
+      "regions": {
+        "qr_code": {
+          "x": 0.05,
+          "y": 0.1,
+          "width": 0.25,
+          "height": 0.25,
+          "type": "qr",
+          "field": "qr_data",
+          "description": "Código QR con datos verificables"
+        },
+        "mrz_line1": {
+          "x": 0.05,
+          "y": 0.75,
+          "width": 0.9,
+          "height": 0.08,
+          "type": "text",
+          "field": "mrz_line1",
+          "description": "Primera línea MRZ",
+          "ocr_config": {
+            "whitelist": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789<",
+            "psm": 7,
+            "confidence_threshold": 85
+          },
+          "validation": {
+            "pattern": "^[A-Z0-9<]{30}$",
+            "length": 30
+          }
+        },
+        "mrz_line2": {
+          "x": 0.05,
+          "y": 0.85,
+          "width": 0.9,
+          "height": 0.08,
+          "type": "text",
+          "field": "mrz_line2",
+          "description": "Segunda línea MRZ",
+          "ocr_config": {
+            "whitelist": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789<",
+            "psm": 7,
+            "confidence_threshold": 85
+          },
+          "validation": {
+            "pattern": "^[A-Z0-9<]{30}$",
+            "length": 30
+          }
+        },
+        "signature": {
+          "x": 0.4,
+          "y": 0.15,
+          "width": 0.35,
+          "height": 0.2,
+          "type": "image",
+          "field": "signature",
+          "description": "Firma del titular"
+        },
+        "fingerprint": {
+          "x": 0.8,
+          "y": 0.15,
+          "width": 0.15,
+          "height": 0.2,
+          "type": "image",
+          "field": "fingerprint",
+          "description": "Huella dactilar"
+        }
+      }
+    }
+  },
+  "preprocessing": {
+    "resize": {
+      "enabled": true,
+      "target_dpi": 300,
+      "max_width": 1200,
+      "max_height": 800
+    },
+    "enhancement": {
+      "contrast": 1.2,
+      "brightness": 0.1,
+      "sharpness": 1.1,
+      "noise_reduction": true
+    },
+    "rotation": {
+      "auto_detect": true,
+      "max_angle": 15
+    },
+    "perspective": {
+      "auto_correct": true,
+      "corner_detection": true
+    }
+  },
+  "validation": {
+    "required_fields": [
+      "full_name",
+      "curp",
+      "voter_id",
+      "birth_date"
+    ],
+    "cross_validation": {
+      "curp_birth_date": {
+        "description": "Validar que la fecha en CURP coincida con birth_date",
+        "enabled": true
+      },
+      "mrz_consistency": {
+        "description": "Validar consistencia entre líneas MRZ",
+        "enabled": true
+      }
+    },
+    "quality_checks": {
+      "min_confidence": 70,
+      "required_regions": ["photo", "name", "curp"],
+      "image_quality": {
+        "min_resolution": 300,
+        "max_blur": 0.3,
+        "min_contrast": 0.5
+      }
+    }
+  },
+  "security": {
+    "pii_fields": [
+      "full_name",
+      "address",
+      "birth_date",
+      "curp",
+      "voter_id",
+      "photo",
+      "signature",
+      "fingerprint"
+    ],
+    "encryption_required": true,
+    "audit_log": true
+  },
+  "metadata": {
+    "created_by": "ATOM OCR AI",
+    "version": "1.0.0",
+    "last_updated": "2024-01-15",
+    "supported_versions": ["INE 2018", "INE 2021"],
+    "notes": "Template optimizado para credenciales INE mexicanas con soporte para QR y MRZ"
+  }
+}
